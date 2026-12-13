@@ -1,0 +1,212 @@
+{
+  "source_file": "biogas_drying.dwxmz",
+  "property_package": "Peng-Robinson (PR)",
+  "compounds": [
+    "Methane",
+    "Carbon dioxide",
+    "Water"
+  ],
+  "units": [
+    {
+      "tag": "K-101",
+      "type": "Compressor",
+      "position": {
+        "x": 150.0,
+        "y": 100.0
+      }
+    },
+    {
+      "tag": "E-101",
+      "type": "Cooler",
+      "position": {
+        "x": 300.0,
+        "y": 100.0
+      }
+    },
+    {
+      "tag": "V-101",
+      "type": "Vessel",
+      "position": {
+        "x": 450.0,
+        "y": 100.0
+      }
+    },
+    {
+      "tag": "V-102",
+      "type": "Valve",
+      "position": {
+        "x": 600.0,
+        "y": 200.0
+      }
+    }
+  ],
+  "streams": [
+    {
+      "tag": "RAW",
+      "kind": "material",
+      "temperature_C": 38.0,
+      "pressure_bar": 1.0132,
+      "mass_flow_kg_h": 2732.792,
+      "molar_flow_kmol_h": 100.0,
+      "mole_fractions": {
+        "Methane": 0.55,
+        "Carbon dioxide": 0.4,
+        "Water": 0.05
+      },
+      "position": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    {
+      "tag": "S2",
+      "kind": "material",
+      "temperature_C": 255.09,
+      "pressure_bar": 8.0,
+      "mass_flow_kg_h": 2732.792,
+      "molar_flow_kmol_h": 100.0,
+      "mole_fractions": {
+        "Methane": 0.55,
+        "Carbon dioxide": 0.4,
+        "Water": 0.05
+      },
+      "position": {
+        "x": 0.0,
+        "y": 50.0
+      }
+    },
+    {
+      "tag": "S3",
+      "kind": "material",
+      "temperature_C": 10.0,
+      "pressure_bar": 8.0,
+      "mass_flow_kg_h": 2732.792,
+      "molar_flow_kmol_h": 100.0,
+      "mole_fractions": {
+        "Methane": 0.55,
+        "Carbon dioxide": 0.4,
+        "Water": 0.05
+      },
+      "position": {
+        "x": 0.0,
+        "y": 100.0
+      }
+    },
+    {
+      "tag": "DRYGAS",
+      "kind": "material",
+      "temperature_C": 10.0,
+      "pressure_bar": 8.0,
+      "mass_flow_kg_h": 2644.655,
+      "molar_flow_kmol_h": 95.1209,
+      "mole_fractions": {
+        "Methane": 0.578211,
+        "Carbon dioxide": 0.420422,
+        "Water": 0.001367
+      },
+      "position": {
+        "x": 0.0,
+        "y": 150.0
+      }
+    },
+    {
+      "tag": "COND",
+      "kind": "material",
+      "temperature_C": 10.0,
+      "pressure_bar": 8.0,
+      "mass_flow_kg_h": 88.135,
+      "molar_flow_kmol_h": 4.8791,
+      "mole_fractions": {
+        "Methane": 0.0,
+        "Carbon dioxide": 0.001863,
+        "Water": 0.998137
+      },
+      "position": {
+        "x": 0.0,
+        "y": 200.0
+      }
+    },
+    {
+      "tag": "COND-LP",
+      "kind": "material",
+      "temperature_C": 10.07,
+      "pressure_bar": 1.0132,
+      "mass_flow_kg_h": 88.135,
+      "molar_flow_kmol_h": 4.8791,
+      "mole_fractions": {
+        "Methane": 0.0,
+        "Carbon dioxide": 0.001863,
+        "Water": 0.998137
+      },
+      "position": {
+        "x": 0.0,
+        "y": 250.0
+      }
+    },
+    {
+      "tag": "W-K-101",
+      "kind": "energy",
+      "power_kW": 248.185,
+      "position": {
+        "x": 0.0,
+        "y": 300.0
+      }
+    },
+    {
+      "tag": "Q-E-101",
+      "kind": "energy",
+      "power_kW": 344.34,
+      "position": {
+        "x": 0.0,
+        "y": 350.0
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": "COND",
+      "to": "V-102"
+    },
+    {
+      "from": "E-101",
+      "to": "Q-E-101"
+    },
+    {
+      "from": "E-101",
+      "to": "S3"
+    },
+    {
+      "from": "K-101",
+      "to": "S2"
+    },
+    {
+      "from": "RAW",
+      "to": "K-101"
+    },
+    {
+      "from": "S2",
+      "to": "E-101"
+    },
+    {
+      "from": "S3",
+      "to": "V-101"
+    },
+    {
+      "from": "V-101",
+      "to": "COND"
+    },
+    {
+      "from": "V-101",
+      "to": "DRYGAS"
+    },
+    {
+      "from": "V-102",
+      "to": "COND-LP"
+    },
+    {
+      "from": "W-K-101",
+      "to": "K-101"
+    }
+  ],
+  "dwsim_errors": []
+}

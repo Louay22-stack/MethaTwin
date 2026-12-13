@@ -1,0 +1,30 @@
+{
+  "plant_name": "biogas_drying",
+  "property_package": "Peng-Robinson (PR)",
+  "compounds": ["Methane", "Carbon dioxide", "Water"],
+  "feeds": {
+    "RAW": {
+      "temperature_C": 38.0,
+      "pressure_bar": 1.01325,
+      "molar_flow_kmol_h": 100.0,
+      "mole_fractions": {"Methane": 0.55, "Carbon dioxide": 0.40, "Water": 0.05}
+    }
+  },
+  "units": [
+    {"tag": "K-101", "type": "compressor", "outlet_pressure_bar": 8.0, "efficiency_pct": 75.0, "x": 150, "y": 100},
+    {"tag": "E-101", "type": "cooler", "outlet_temperature_C": 10.0, "x": 300, "y": 100},
+    {"tag": "V-101", "type": "separator", "x": 450, "y": 100},
+    {"tag": "V-102", "type": "valve", "outlet_pressure_bar": 1.01325, "x": 600, "y": 200}
+  ],
+  "connections": [
+    {"from": "RAW", "to": "K-101"},
+    {"from": "K-101", "to": "S2"},
+    {"from": "S2", "to": "E-101"},
+    {"from": "E-101", "to": "S3"},
+    {"from": "S3", "to": "V-101"},
+    {"from": "V-101", "to": "DRYGAS", "port": "vapour"},
+    {"from": "V-101", "to": "COND", "port": "liquid"},
+    {"from": "COND", "to": "V-102"},
+    {"from": "V-102", "to": "COND-LP"}
+  ]
+}
